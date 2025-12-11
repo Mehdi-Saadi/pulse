@@ -48,12 +48,9 @@ export class EventBus<Events extends Record<string, any[]>> implements IDisposab
   /** Indicates whether the event bus has been disposed. */
   private _disposed = false
 
-  /** Controls synchronous (`true`) or asynchronous (`false`) event dispatching. */
-  private _sync: boolean
-
-  constructor(options: IEventBusOptions = { sync: false }) {
-    this._sync = options.sync
-  }
+  constructor(
+    private _options: Readonly<IEventBusOptions> = { sync: false },
+  ) { }
 
   /**
    * Subscribes to a specific event type.
@@ -168,7 +165,7 @@ export class EventBus<Events extends Record<string, any[]>> implements IDisposab
       }
     }
 
-    if (this._sync)
+    if (this._options.sync)
       invoke()
     else
       queueMicrotask(invoke)
