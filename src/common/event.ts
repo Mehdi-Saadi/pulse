@@ -7,6 +7,14 @@ import { toDisposable } from './lifecycle'
  */
 type ListenFn<Args extends any[]> = (...args: Args) => void
 
+interface IEventBusOptions {
+  /**
+   * If `true`, listeners are invoked synchronously.
+   * If `false` (default), events are queued as microtasks.
+   */
+  sync: boolean
+}
+
 /**
  * A lightweight, type-safe, and memory-efficient event bus implementation.
  *
@@ -43,13 +51,7 @@ export class EventBus<Events extends Record<string, any[]>> implements IDisposab
   /** Controls synchronous (`true`) or asynchronous (`false`) event dispatching. */
   private _sync: boolean
 
-  /**
-   * Creates a new `EventBus`.
-   *
-   * @param options.sync - If `true`, listeners are invoked synchronously.
-   *                       If `false` (default), events are queued as microtasks.
-   */
-  constructor(options = { sync: false }) {
+  constructor(options: IEventBusOptions = { sync: false }) {
     this._sync = options.sync
   }
 
