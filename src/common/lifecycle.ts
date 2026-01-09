@@ -39,7 +39,7 @@ class FunctionDisposable implements IDisposable {
 }
 
 /**
- * Turn a function that implements dispose into an {@link IDisposable}.
+ * Turn a function that implements dispose into a {@link IDisposable disposable}.
  *
  * @param fn Clean up function, guaranteed to be called only **once**.
  */
