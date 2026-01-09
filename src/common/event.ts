@@ -57,7 +57,7 @@ export class EventBus<Events extends Record<string, any[]>> implements IDisposab
    *
    * @param event - The event key to listen for.
    * @param listener - The function to be invoked when the event is emitted.
-   * @returns An {@link IDisposable} handle that can be used to remove the listener.
+   * @returns A {@link IDisposable disposable} that can be used to remove the listener.
    *
    * Example:
    * ```ts
